@@ -4,10 +4,16 @@ import {
   COURSE,
   INTRODUCTION,
   TASK_1_1,
+  TASK_1_2,
   TASK_OUTLINE,
 } from "./courseNotes.js";
+import { getTaskForBoard } from "./catalog.js";
 
 const WIDE_QUERY = "(min-width: 68rem)";
+const EXPANDED_TASKS = {
+  "1.1": TASK_1_1,
+  "1.2": TASK_1_2,
+};
 
 function useWideLayout() {
   const [wide, setWide] = useState(() =>
@@ -49,41 +55,6 @@ function PointList({ points }) {
   );
 }
 
-function LessonNotes({ highlightedIds, allowBrowse = true }) {
-  const highlightSet = new Set(highlightedIds || []);
-  return (
-    <div className="lesson-stack">
-      <details className="lesson-note">
-        <summary>{INTRODUCTION.title}</summary>
-        <PointList points={INTRODUCTION.points} />
-      </details>
-      <p className="task-heading">{TASK_1_1.title}</p>
-      <p className="task-summary">{TASK_1_1.summary}</p>
-      {TASK_1_1.lessons.map((lesson) => {
-        const highlighted = highlightSet.has(lesson.id);
-        return (
-          <LessonDetails
-            key={lesson.id}
-            lesson={lesson}
-            highlighted={highlighted}
-            defaultOpen={highlighted}
-          />
-        );
-      })}
-      {allowBrowse
-        ? TASK_OUTLINE.filter((task) => task.id !== "1.1").map((task) => (
-            <div key={task.id} className="pending-task" data-task-pending={task.id}>
-              <h3>{task.title}</h3>
-              <p>
-                {task.lessonRange} · {task.note}
-              </p>
-            </div>
-          ))
-        : null}
-    </div>
-  );
-}
-
 function LessonDetails({ lesson, highlighted, defaultOpen }) {
   const [open, setOpen] = useState(defaultOpen);
   return (
@@ -104,6 +75,64 @@ function LessonDetails({ lesson, highlighted, defaultOpen }) {
   );
 }
 
+function TaskLessonBlock({ task, highlightedIds }) {
+  const highlightSet = new Set(highlightedIds || []);
+  return (
+    <div className="task-lesson-block" data-task={task.id}>
+      <p className="task-heading">{task.title}</p>
+      {task.summary ? <p className="task-summary">{task.summary}</p> : null}
+      {task.lessons.map((lesson) => {
+        const highlighted = highlightSet.has(lesson.id);
+        return (
+          <LessonDetails
+            key={lesson.id}
+            lesson={lesson}
+            highlighted={highlighted}
+            defaultOpen={highlighted}
+          />
+        );
+      })}
+    </div>
+  );
+}
+
+function PendingTaskBlock({ task }) {
+  return (
+    <div className="pending-task" data-task-pending={task.id}>
+      <h3>{task.title}</h3>
+      <p>
+        {task.lessonRange} · {task.note}
+      </p>
+    </div>
+  );
+}
+
+function LessonNotes({ highlightedIds, focusTaskId }) {
+  const expanded = TASK_OUTLINE.filter((task) => EXPANDED_TASKS[task.id]);
+  const pending = TASK_OUTLINE.filter((task) => !EXPANDED_TASKS[task.id]);
+  const ordered = focusTaskId
+    ? [
+        ...expanded.filter((task) => task.id === focusTaskId),
+        ...expanded.filter((task) => task.id !== focusTaskId),
+      ]
+    : expanded;
+
+  return (
+    <div className="lesson-stack">
+      <details className="lesson-note">
+        <summary>{INTRODUCTION.title}</summary>
+        <PointList points={INTRODUCTION.points} />
+      </details>
+      {ordered.map((task) => (
+        <TaskLessonBlock key={task.id} task={task} highlightedIds={highlightedIds} />
+      ))}
+      {pending.map((task) => (
+        <PendingTaskBlock key={task.id} task={task} />
+      ))}
+    </div>
+  );
+}
+
 function OutlineMap() {
   return (
     <ol className="domain-map">
@@ -111,25 +140,28 @@ function OutlineMap() {
         <strong>Domain 1 Review</strong>
         <ol>
           <li>{INTRODUCTION.title}</li>
-          <li>
-            {TASK_1_1.title}
-            <ol>
-              {TASK_1_1.lessons.map((lesson) => (
-                <li key={lesson.id}>
-                  Lesson {lesson.number}: {lesson.title}
-                </li>
-              ))}
-            </ol>
-          </li>
-          {TASK_OUTLINE.filter((task) => task.id !== "1.1").map((task) => (
-            <li key={task.id}>
-              {task.title}
-              <span className="pending-flag">
-                {" "}
-                · {task.lessonRange} · not yet expanded
-              </span>
-            </li>
-          ))}
+          {TASK_OUTLINE.map((task) =>
+            EXPANDED_TASKS[task.id] ? (
+              <li key={task.id}>
+                {task.title}
+                <ol>
+                  {task.lessons.map((lesson) => (
+                    <li key={lesson.id}>
+                      Lesson {lesson.number}: {lesson.title}
+                    </li>
+                  ))}
+                </ol>
+              </li>
+            ) : (
+              <li key={task.id}>
+                {task.title}
+                <span className="pending-flag">
+                  {" "}
+                  · {task.lessonRange} · not yet expanded
+                </span>
+              </li>
+            )
+          )}
         </ol>
       </li>
     </ol>
@@ -140,13 +172,17 @@ function OutlineMap() {
  * Official Skill Builder Domain 1 Review reference.
  * Notes are original study summaries, not a transcript dump.
  */
-export default function OfficialReference({ boardId, variant = "sidebar" }) {
+export default function OfficialReference({ boardId, variant = "sidebar", taskId }) {
   const wide = useWideLayout();
   const [open, setOpen] = useState(false);
   const bodyId = useId();
   const isHome = variant === "home";
-  const showBody = isHome || wide || open;
+  const isHub = variant === "hub";
+  const showBody = isHome || isHub || wide || open;
   const highlightedIds = BOARD_LESSONS[boardId] || [];
+  const boardTask = boardId ? getTaskForBoard(boardId) : null;
+  const focusTaskId = taskId || boardTask?.id || null;
+  const hintTask = focusTaskId ? `Task ${focusTaskId} lessons` : "Domain 1 Review lessons";
 
   const body = (
     <div className="official-ref-body" id={bodyId} hidden={!showBody ? true : undefined}>
@@ -167,14 +203,25 @@ export default function OfficialReference({ boardId, variant = "sidebar" }) {
           </details>
         </>
       ) : (
-        <LessonNotes highlightedIds={highlightedIds} />
+        <>
+          {isHub ? (
+            <>
+              <h3 className="map-heading">Domain / Task / Lesson map</h3>
+              <OutlineMap />
+            </>
+          ) : null}
+          <LessonNotes highlightedIds={highlightedIds} focusTaskId={focusTaskId} />
+        </>
       )}
     </div>
   );
 
-  if (isHome) {
+  if (isHome || isHub) {
     return (
-      <section className="official-ref official-ref-home" aria-labelledby="official-ref-home-title">
+      <section
+        className={isHome ? "official-ref official-ref-home" : "official-ref official-ref-hub"}
+        aria-labelledby="official-ref-home-title"
+      >
         <h2 id="official-ref-home-title">官方參考</h2>
         {body}
       </section>
@@ -195,7 +242,7 @@ export default function OfficialReference({ boardId, variant = "sidebar" }) {
           onClick={() => setOpen((value) => !value)}
         >
           <span className="official-ref-toggle-label">官方參考</span>
-          <span className="official-ref-toggle-hint">Domain 1 Review · Task 1.1 lessons</span>
+          <span className="official-ref-toggle-hint">Domain 1 Review · {hintTask}</span>
           <span className="official-ref-toggle-state">{open ? "收合" : "展開"}</span>
         </button>
       )}

@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
 import { TermContext } from "./TermContext.jsx";
 import OfficialReference from "./OfficialReference.jsx";
+import { getTaskForBoard } from "./catalog.js";
 import HierarchyBoard, {
   TERM_KEYS as HIERARCHY_KEYS,
   TITLE_EN as HIERARCHY_EN,
@@ -21,6 +22,31 @@ import DataLearningBoard, {
   TITLE_EN as DATA_EN,
   TITLE_ZH as DATA_ZH,
 } from "./boards/DataLearningBoard.jsx";
+import AiFitBoard, {
+  TERM_KEYS as AI_FIT_KEYS,
+  TITLE_EN as AI_FIT_EN,
+  TITLE_ZH as AI_FIT_ZH,
+} from "./boards/AiFitBoard.jsx";
+import MlProblemTypesBoard, {
+  TERM_KEYS as PROBLEM_KEYS,
+  TITLE_EN as PROBLEM_EN,
+  TITLE_ZH as PROBLEM_ZH,
+} from "./boards/MlProblemTypesBoard.jsx";
+import PretrainedAiServicesBoard, {
+  TERM_KEYS as PRETRAINED_KEYS,
+  TITLE_EN as PRETRAINED_EN,
+  TITLE_ZH as PRETRAINED_ZH,
+} from "./boards/PretrainedAiServicesBoard.jsx";
+import GenAiCustomMlBoard, {
+  TERM_KEYS as GENAI_KEYS,
+  TITLE_EN as GENAI_EN,
+  TITLE_ZH as GENAI_ZH,
+} from "./boards/GenAiCustomMlBoard.jsx";
+import RealWorldAppsBoard, {
+  TERM_KEYS as REAL_WORLD_KEYS,
+  TITLE_EN as REAL_WORLD_EN,
+  TITLE_ZH as REAL_WORLD_ZH,
+} from "./boards/RealWorldAppsBoard.jsx";
 
 export const BOARDS = {
   hierarchy: {
@@ -47,14 +73,37 @@ export const BOARDS = {
     titleZh: DATA_ZH,
     titleEn: DATA_EN,
   },
+  "ai-fit": {
+    Component: AiFitBoard,
+    termKeys: AI_FIT_KEYS,
+    titleZh: AI_FIT_ZH,
+    titleEn: AI_FIT_EN,
+  },
+  "ml-problem-types": {
+    Component: MlProblemTypesBoard,
+    termKeys: PROBLEM_KEYS,
+    titleZh: PROBLEM_ZH,
+    titleEn: PROBLEM_EN,
+  },
+  "pretrained-ai-services": {
+    Component: PretrainedAiServicesBoard,
+    termKeys: PRETRAINED_KEYS,
+    titleZh: PRETRAINED_ZH,
+    titleEn: PRETRAINED_EN,
+  },
+  "genai-custom-ml": {
+    Component: GenAiCustomMlBoard,
+    termKeys: GENAI_KEYS,
+    titleZh: GENAI_ZH,
+    titleEn: GENAI_EN,
+  },
+  "real-world-apps": {
+    Component: RealWorldAppsBoard,
+    termKeys: REAL_WORLD_KEYS,
+    titleZh: REAL_WORLD_ZH,
+    titleEn: REAL_WORLD_EN,
+  },
 };
-
-export const BOARD_ORDER = [
-  { id: "hierarchy", homeTitle: "1. AI hierarchy" },
-  { id: "train-fit", homeTitle: "2. Training, inferencing, and fit" },
-  { id: "inferencing", homeTitle: "3. Inferencing types" },
-  { id: "data-learning", homeTitle: "4. Data types and learning types" },
-];
 
 const MODES = [
   { id: "show", label: "顯示全部" },
@@ -159,8 +208,10 @@ export default function BoardView({ boardId }) {
 }
 
 function BoardPager({ boardId }) {
-  const index = BOARD_ORDER.findIndex((item) => item.id === boardId);
-  const next = index >= 0 && index < BOARD_ORDER.length - 1 ? BOARD_ORDER[index + 1] : null;
+  const task = getTaskForBoard(boardId);
+  const order = task ? task.boards : [];
+  const index = order.findIndex((item) => item.id === boardId);
+  const next = index >= 0 && index < order.length - 1 ? order[index + 1] : null;
 
   function go(hash) {
     window.location.hash = hash;
@@ -177,10 +228,14 @@ function BoardPager({ boardId }) {
     );
   }
 
+  const hubHash = task ? task.hash : "home";
+  const hubLabel = task ? `返回${task.titleZh}` : "返回首頁";
+
   return (
     <nav className="board-pager" aria-label="練習頁面導覽">
-      <button type="button" className="pager-home" onClick={() => go("home")}>
-        返回首頁
+      <button type="button" className="pager-home" onClick={() => go(hubHash)}>
+        <span className="pager-label">{hubLabel}</span>
+        {task ? <span className="pager-target-dark">{task.titleOfficial}</span> : null}
       </button>
     </nav>
   );
