@@ -1362,3 +1362,181 @@ main.main-board {
 .task-lesson-block {
   margin: 0.55rem 0 0;
 }
+
+/* ML problem types: nested parent/child tree (scoped to .pt-*) */
+.pt-legend {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.pt-tree {
+  display: grid;
+  gap: 1rem;
+}
+
+.pt-group {
+  --pt-line: var(--navy);
+  display: grid;
+  gap: 0.55rem;
+  padding: 0.8rem;
+  border: 3px solid var(--pt-line);
+  border-radius: 18px;
+  background: var(--white);
+}
+
+.pt-group-labeled {
+  --pt-line: var(--navy);
+  background: color-mix(in srgb, var(--l-navy) 55%, var(--white));
+}
+
+.pt-group-unlabeled {
+  --pt-line: var(--green);
+  background: color-mix(in srgb, var(--l-green) 55%, var(--white));
+}
+
+.pt-group-head {
+  display: grid;
+  gap: 0.45rem;
+  justify-items: start;
+  padding: 0.7rem 0.8rem;
+  border-radius: 14px;
+  border-left: 8px solid var(--pt-line);
+  background: var(--white);
+  box-shadow: var(--shadow);
+}
+
+.pt-group-head .cue {
+  margin: 0;
+}
+
+.pt-group-head .title-plate {
+  display: inline-grid;
+}
+
+.pt-level {
+  display: inline-block;
+  padding: 0.1rem 0.5rem;
+  border-radius: 999px;
+  border: 1px solid var(--rule);
+  background: var(--l-slate);
+  color: var(--muted);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.pt-rel {
+  margin: 0.15rem 0 0;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--pt-line, var(--navy));
+}
+
+.pt-rel::before {
+  content: "↳ ";
+}
+
+.pt-children {
+  --pt-branch: 0.7rem;
+  --pt-elbow: 1.25rem;
+  list-style: none;
+  margin: 0;
+  padding: 0 0 0 calc(var(--pt-branch) + 0.75rem);
+  display: grid;
+  gap: 0.7rem;
+}
+
+.pt-node {
+  position: relative;
+  min-width: 0;
+}
+
+/* vertical line segment */
+.pt-node::before {
+  content: "";
+  position: absolute;
+  left: calc(-0.75rem - 1px);
+  top: -0.7rem;
+  bottom: 0;
+  border-left: 2px solid var(--pt-line, var(--navy));
+}
+
+.pt-children > .pt-node:first-child::before {
+  top: -0.45rem;
+}
+
+.pt-children > .pt-node:last-child::before {
+  bottom: auto;
+  height: calc(var(--pt-elbow) + 0.7rem);
+}
+
+.pt-children > .pt-node:first-child:last-child::before {
+  height: calc(var(--pt-elbow) + 0.45rem);
+}
+
+/* horizontal elbow into the card */
+.pt-node::after {
+  content: "";
+  position: absolute;
+  left: calc(-0.75rem - 1px);
+  top: var(--pt-elbow);
+  width: 0.75rem;
+  border-top: 2px solid var(--pt-line, var(--navy));
+}
+
+.pt-card {
+  gap: 0.4rem;
+}
+
+.pt-card > .title-plate {
+  justify-self: start;
+  min-width: min(100%, 14rem);
+}
+
+.pt-subgroup {
+  --pt-line: var(--teal);
+  display: grid;
+  gap: 0.5rem;
+  padding: 0.6rem;
+  border: 2px dashed var(--teal);
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--l-teal) 60%, var(--white));
+}
+
+.pt-subgroup .pt-card-plain {
+  border-style: solid;
+}
+
+.pt-group-labeled .pt-children { --pt-line: var(--navy); }
+.pt-group-unlabeled .pt-children { --pt-line: var(--green); }
+.pt-subgroup .pt-children { --pt-line: var(--teal); }
+
+@media (max-width: 639px) {
+  .pt-group { padding: 0.55rem; }
+  .pt-children {
+    --pt-branch: 0.35rem;
+    padding-left: calc(var(--pt-branch) + 0.55rem);
+  }
+  .pt-node::before,
+  .pt-node::after { left: calc(-0.55rem - 1px); }
+  .pt-node::after { width: 0.55rem; }
+  .pt-subgroup { padding: 0.45rem; }
+}
+
+@media (min-width: 760px) {
+  .pt-children.pt-pair,
+  .pt-children.pt-reg-split {
+    grid-template-columns: 1fr 1fr;
+    column-gap: 0.8rem;
+  }
+  .pt-children.pt-reg-split {
+    grid-template-columns: 1.25fr 0.9fr;
+    align-items: start;
+  }
+  /* side-by-side children: drop the vertical trunk, keep a short elbow from the left */
+  .pt-children.pt-pair > .pt-node::before,
+  .pt-children.pt-reg-split > .pt-node::before {
+    display: none;
+  }
+}
