@@ -28,6 +28,54 @@ function Level({ children }) {
   return <span className="pt-level">{children}</span>;
 }
 
+/**
+ * Visual example for one card only: inputs go to one decision and each lands in
+ * exactly one of two mutually exclusive boxes. Visible text and the accessible
+ * label describe the idea without naming the card's term.
+ */
+function BinaryExample() {
+  return (
+    <figure className="bv-example">
+      <div
+        className="bv-diagram"
+        role="img"
+        aria-label="Two inputs, a patient's test results and a caught sea animal, each go to one decision. The decision sends each input into exactly one of two exclusive boxes: disease or no disease for the patient, fish or not fish for the sea animal."
+      >
+        <div className="bv-inputs" aria-hidden="true">
+          <div className="bv-input">
+            <span className="bv-tag">Input</span>
+            <span>Patient test results</span>
+          </div>
+          <div className="bv-input">
+            <span className="bv-tag">Input</span>
+            <span>A caught sea animal</span>
+          </div>
+        </div>
+        <div className="bv-join" aria-hidden="true" />
+        <div className="bv-decision" aria-hidden="true">One decision</div>
+        <div className="bv-split" aria-hidden="true" />
+        <div className="bv-boxes" aria-hidden="true">
+          <div className="bv-box bv-box-a">
+            <span>Disease</span>
+            <span>Fish</span>
+          </div>
+          <span className="bv-or">or</span>
+          <div className="bv-box bv-box-b">
+            <span>No disease</span>
+            <span>Not fish</span>
+          </div>
+        </div>
+        <p className="bv-foot" aria-hidden="true">Each input lands in exactly one box, never both</p>
+      </div>
+      <figcaption className="bv-caption">
+        Visual example: a patient’s test results lead to disease or no disease, and a caught sea
+        animal leads to fish or not fish. Each input goes through one decision and lands in exactly
+        one of two exclusive categories.
+      </figcaption>
+    </figure>
+  );
+}
+
 export default function MlProblemTypesBoard() {
   const { mode } = useTermContext();
   return (
@@ -91,6 +139,7 @@ export default function MlProblemTypesBoard() {
                           Puts each item into exactly one of a pair of exclusive categories. Course examples include
                           disease versus no disease, and fish versus not-fish.
                         </Cue>
+                        <BinaryExample />
                       </div>
                     </li>
                     <li className="pt-node">
