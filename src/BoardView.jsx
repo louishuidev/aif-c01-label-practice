@@ -47,6 +47,41 @@ import RealWorldAppsBoard, {
   TITLE_EN as REAL_WORLD_EN,
   TITLE_ZH as REAL_WORLD_ZH,
 } from "./boards/RealWorldAppsBoard.jsx";
+import MlPipelineBoard, {
+  TERM_KEYS as ML_PIPELINE_KEYS,
+  TITLE_EN as ML_PIPELINE_EN,
+  TITLE_ZH as ML_PIPELINE_ZH,
+} from "./boards/MlPipelineBoard.jsx";
+import DataPrepBoard, {
+  TERM_KEYS as DATA_PREP_KEYS,
+  TITLE_EN as DATA_PREP_EN,
+  TITLE_ZH as DATA_PREP_ZH,
+} from "./boards/DataPrepBoard.jsx";
+import ModelTrainingBoard, {
+  TERM_KEYS as MODEL_TRAINING_KEYS,
+  TITLE_EN as MODEL_TRAINING_EN,
+  TITLE_ZH as MODEL_TRAINING_ZH,
+} from "./boards/ModelTrainingBoard.jsx";
+import ModelDeploymentBoard, {
+  TERM_KEYS as MODEL_DEPLOY_KEYS,
+  TITLE_EN as MODEL_DEPLOY_EN,
+  TITLE_ZH as MODEL_DEPLOY_ZH,
+} from "./boards/ModelDeploymentBoard.jsx";
+import MonitoringMlopsBoard, {
+  TERM_KEYS as MONITOR_KEYS,
+  TITLE_EN as MONITOR_EN,
+  TITLE_ZH as MONITOR_ZH,
+} from "./boards/MonitoringMlopsBoard.jsx";
+import MlopsMetricsBoard, {
+  TERM_KEYS as MLOPS_METRICS_KEYS,
+  TITLE_EN as MLOPS_METRICS_EN,
+  TITLE_ZH as MLOPS_METRICS_ZH,
+} from "./boards/MlopsMetricsBoard.jsx";
+import MetricsBusinessBoard, {
+  TERM_KEYS as METRICS_BIZ_KEYS,
+  TITLE_EN as METRICS_BIZ_EN,
+  TITLE_ZH as METRICS_BIZ_ZH,
+} from "./boards/MetricsBusinessBoard.jsx";
 
 export const BOARDS = {
   hierarchy: {
@@ -102,6 +137,48 @@ export const BOARDS = {
     termKeys: REAL_WORLD_KEYS,
     titleZh: REAL_WORLD_ZH,
     titleEn: REAL_WORLD_EN,
+  },
+  "ml-pipeline": {
+    Component: MlPipelineBoard,
+    termKeys: ML_PIPELINE_KEYS,
+    titleZh: ML_PIPELINE_ZH,
+    titleEn: ML_PIPELINE_EN,
+  },
+  "data-prep": {
+    Component: DataPrepBoard,
+    termKeys: DATA_PREP_KEYS,
+    titleZh: DATA_PREP_ZH,
+    titleEn: DATA_PREP_EN,
+  },
+  "model-training": {
+    Component: ModelTrainingBoard,
+    termKeys: MODEL_TRAINING_KEYS,
+    titleZh: MODEL_TRAINING_ZH,
+    titleEn: MODEL_TRAINING_EN,
+  },
+  "model-deployment": {
+    Component: ModelDeploymentBoard,
+    termKeys: MODEL_DEPLOY_KEYS,
+    titleZh: MODEL_DEPLOY_ZH,
+    titleEn: MODEL_DEPLOY_EN,
+  },
+  "monitoring-mlops": {
+    Component: MonitoringMlopsBoard,
+    termKeys: MONITOR_KEYS,
+    titleZh: MONITOR_ZH,
+    titleEn: MONITOR_EN,
+  },
+  "mlops-metrics": {
+    Component: MlopsMetricsBoard,
+    termKeys: MLOPS_METRICS_KEYS,
+    titleZh: MLOPS_METRICS_ZH,
+    titleEn: MLOPS_METRICS_EN,
+  },
+  "metrics-business": {
+    Component: MetricsBusinessBoard,
+    termKeys: METRICS_BIZ_KEYS,
+    titleZh: METRICS_BIZ_ZH,
+    titleEn: METRICS_BIZ_EN,
   },
 };
 

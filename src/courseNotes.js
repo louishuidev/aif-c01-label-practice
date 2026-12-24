@@ -1,5 +1,7 @@
+import { TASK_1_3 } from "./task13Notes.js";
+
 /**
- * Original study notes for Domain 1 Review, Task Statements 1.1 and 1.2.
+ * Original study notes for Domain 1 Review, Task Statements 1.1, 1.2, and 1.3.
  * Written from the official Skill Builder teaching, but not a transcript
  * and not a close reconstruction of the course script.
  */
@@ -208,14 +210,10 @@ export const TASK_1_2 = {
 export const TASK_OUTLINE = [
   TASK_1_1,
   TASK_1_2,
-  {
-    id: "1.3",
-    title: "Task Statement 1.3: Describe the ML development lifecycle",
-    status: "pending",
-    lessonRange: "Lessons 1–7",
-    note: "Official scripts for this task statement have not been captured yet, so lesson notes are not expanded here.",
-  },
+  TASK_1_3,
 ];
+
+export { TASK_1_3 };
 
 /** Lesson ids to highlight on each practice board. */
 export const BOARD_LESSONS = {
@@ -228,4 +226,11 @@ export const BOARD_LESSONS = {
   "pretrained-ai-services": ["1.2-L3"],
   "genai-custom-ml": ["1.2-L4"],
   "real-world-apps": ["1.2-L5"],
+  "ml-pipeline": ["1.3-L1"],
+  "data-prep": ["1.3-L2"],
+  "model-training": ["1.3-L3"],
+  "model-deployment": ["1.3-L4"],
+  "monitoring-mlops": ["1.3-L5"],
+  "mlops-metrics": ["1.3-L6"],
+  "metrics-business": ["1.3-L7"],
 };

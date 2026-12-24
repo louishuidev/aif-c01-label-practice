@@ -5,6 +5,7 @@ import {
   INTRODUCTION,
   TASK_1_1,
   TASK_1_2,
+  TASK_1_3,
   TASK_OUTLINE,
 } from "./courseNotes.js";
 import { getTaskForBoard } from "./catalog.js";
@@ -13,6 +14,7 @@ const WIDE_QUERY = "(min-width: 68rem)";
 const EXPANDED_TASKS = {
   "1.1": TASK_1_1,
   "1.2": TASK_1_2,
+  "1.3": TASK_1_3,
 };
 
 function useWideLayout() {
@@ -75,6 +77,25 @@ function LessonDetails({ lesson, highlighted, defaultOpen }) {
   );
 }
 
+
+function AdditionalResourcesList({ resources }) {
+  if (!resources || resources.length === 0) return null;
+  return (
+    <details className="lesson-note additional-resources">
+      <summary>Additional resources (course list)</summary>
+      <ul className="lesson-points">
+        {resources.map((item) => (
+          <li key={item.url}>
+            <a href={item.url} target="_blank" rel="noopener noreferrer">
+              {item.title}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </details>
+  );
+}
+
 function TaskLessonBlock({ task, highlightedIds }) {
   const highlightSet = new Set(highlightedIds || []);
   return (
@@ -92,6 +113,7 @@ function TaskLessonBlock({ task, highlightedIds }) {
           />
         );
       })}
+      <AdditionalResourcesList resources={task.additionalResources} />
     </div>
   );
 }

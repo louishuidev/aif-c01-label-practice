@@ -70,16 +70,54 @@ export const TASKS = [
       },
     ],
   },
-];
-
-export const PENDING_TASKS = [
   {
     id: "1.3",
+    hash: "task-1.3",
     titleZh: "任務 1.3",
     titleOfficial: "Task Statement 1.3: Describe the ML development lifecycle",
-    blurb: "Lessons 1–7 · 尚未展開，練習圖稍後補上。",
+    blurb: "ML 開發生命週期：管線階段、資料準備、訓練、部署、監控、MLOps 與評估指標。",
+    boards: [
+      {
+        id: "ml-pipeline",
+        homeTitle: "1. ML pipeline and how to start",
+        blurb: "管線階段、業務目標、託管服務、Bedrock、transfer learning、SageMaker 預訓練模型",
+      },
+      {
+        id: "data-prep",
+        homeTitle: "2. Collecting and preparing data",
+        blurb: "ETL、標註、EDA、資料分割、Glue、DataBrew、Ground Truth、Canvas、Feature Store",
+      },
+      {
+        id: "model-training",
+        homeTitle: "3. Training, tuning, and experiments",
+        blurb: "parameters、hyperparameters、training jobs、ECR、Experiments、automatic model tuning",
+      },
+      {
+        id: "model-deployment",
+        homeTitle: "4. Deploying for inference",
+        blurb: "batch 與 real-time、REST API、容器、SageMaker 四種推論選項",
+      },
+      {
+        id: "monitoring-mlops",
+        homeTitle: "5. Monitoring and MLOps",
+        blurb: "data drift、concept drift、Model Monitor、MLOps、SageMaker Pipelines",
+      },
+      {
+        id: "mlops-metrics",
+        homeTitle: "6. MLOps tools and classification metrics",
+        blurb: "Model Registry、Step Functions、MWAA、confusion matrix、accuracy、precision、recall、F1",
+      },
+      {
+        id: "metrics-business",
+        homeTitle: "7. More metrics and business value",
+        blurb: "FPR、TNR、threshold、ROC、AUC、MSE、RMSE、MAE、ROI、cost allocation tags",
+      },
+    ],
   },
 ];
+
+/** No pending Domain 1 tasks once 1.3 is expanded. */
+export const PENDING_TASKS = [];
 
 export const HOME_ALIASES = new Set(["home", "domain-1"]);
 
